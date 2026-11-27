@@ -25,10 +25,12 @@ type PaperSummary = {
   date: string;
   venue: string;
   authors: string;
+  author_note: string | null;
   image: string | null;
   video: string | null;
   url: string | null;
   arxiv_url: string | null;
+  daily_paper_url: string | null;
   github_url: string | null;
 };
 
@@ -45,10 +47,12 @@ export async function getStaticProps() {
       date: date instanceof Date ? date.toISOString() : String(date),
       venue: paper.venue,
       authors: paper.authors,
+      author_note: paper.author_note ?? null,
       image: paper.image ?? null,
       video: paper.video ?? null,
       url: paper.url ?? null,
       arxiv_url: paper.arxiv_url ?? null,
+      daily_paper_url: paper.daily_paper_url ?? null,
       github_url: paper.github_url ?? null,
     };
   });
@@ -185,7 +189,7 @@ export default function HomePage({
                 on bringing them to robots that perceive, reason, and act in the physical world.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <MagneticLink href="#publications" className="inline-flex min-h-11 items-center gap-3 rounded-full bg-ink px-5 py-2.5 text-sm text-paper transition-colors hover:bg-muted dark:bg-dink dark:text-dpaper dark:hover:bg-dmuted">
+                <MagneticLink href="#publications" className="inline-flex min-h-11 items-center gap-3 rounded-full bg-coral px-5 py-2.5 text-sm text-paper transition-colors hover:bg-ink dark:text-dpaper dark:hover:bg-dink">
                   Explore my research <ArrowDown size={15} aria-hidden="true" className="transition-transform group-hover:translate-y-0.5" />
                 </MagneticLink>
                 <Link href="/about" className="inline-flex min-h-11 items-center gap-2 text-sm text-ink dark:text-dink">
@@ -243,7 +247,7 @@ export default function HomePage({
         {papers.length > 0 && (
           <Section id="publications" className="scroll-mt-24" title="Publications" action={{ href: '/papers', label: 'All publications' }}>
             {papers.map((paper) => {
-              const href = paper.url || paper.arxiv_url || paper.github_url;
+              const href = paper.url || paper.arxiv_url || paper.daily_paper_url || paper.github_url;
               return (
                 <article
                   key={paper.id}
@@ -292,8 +296,9 @@ export default function HomePage({
                         </span>
                       ))}
                     </p>
+                    {paper.author_note && <p className="mt-1 text-xs text-faint dark:text-dfaint">{paper.author_note}</p>}
                     <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-                      {[{ href: paper.url, label: 'Project' }, { href: paper.arxiv_url, label: 'Paper' }, { href: paper.github_url, label: 'Code' }].filter((link) => link.href).map(({ href, label }) => (
+                      {[{ href: paper.url, label: 'Project' }, { href: paper.arxiv_url || paper.daily_paper_url, label: 'Paper' }, { href: paper.github_url, label: 'Code' }].filter((link) => link.href).map(({ href, label }) => (
                         <a key={label} href={href!} target="_blank" rel="noreferrer" aria-label={`${label}: ${paper.title}`} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-ink dark:text-dmuted dark:hover:text-dink">
                           <span className="link-title">{label}</span><ArrowUpRight size={14} aria-hidden="true" />
                         </a>

@@ -1,5 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
+import { palette } from '@/lib/palette';
+
 type Theme = 'light' | 'dark';
 
 interface ThemeContextType {
@@ -28,11 +30,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.dataset.theme = theme;
 
-    // 同步背景，避免页面边缘/滚动区域闪白
-    const bg = theme === 'dark' ? '#161310' : '#F6F4EE';
-    document.body.style.backgroundColor = bg;
-    document.documentElement.style.backgroundColor = bg;
-
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? palette.dpaper : palette.paper);
     localStorage.setItem('theme', theme);
   }, [theme, mounted]);
 

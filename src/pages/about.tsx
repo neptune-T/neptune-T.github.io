@@ -1,3 +1,4 @@
+import { palette } from '@/lib/palette';
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
@@ -79,9 +80,9 @@ export default function About({ travelData, honorsData }: AboutProps) {
 
   const mapColors = {
     area: isDarkMode ? '#292420' : '#e6e1d4',
-    border: isDarkMode ? '#161310' : '#f6f4ee',
-    highlight: '#cc785c',
-    highlightShadow: isDarkMode ? 'rgba(204, 120, 92, 0.30)' : 'rgba(204, 120, 92, 0.25)',
+    border: isDarkMode ? palette.dpaper : palette.paper,
+    highlight: isDarkMode ? palette.dburnt : palette.burnt,
+    highlightShadow: isDarkMode ? palette.dburnt + '4D' : palette.burnt + '40',
   };
 
   const getOption = () => {
@@ -140,7 +141,7 @@ export default function About({ travelData, honorsData }: AboutProps) {
         trigger: 'item',
         backgroundColor: isDarkMode ? 'rgba(36,31,27,0.94)' : 'rgba(255,255,255,0.92)',
         borderColor: isDarkMode ? '#594b41' : '#ddd',
-        textStyle: { color: isDarkMode ? '#eae2d4' : '#23211c' },
+        textStyle: { color: isDarkMode ? palette.dink : palette.ink },
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         formatter: (params: any) => {
           if (!params.data) return params.name;

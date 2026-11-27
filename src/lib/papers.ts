@@ -12,6 +12,7 @@ interface Paper {
   video?: string;
   summary: string;
   authors: string;
+  author_note?: string;
   venue: string;
   date: string; // Add this
   url?: string;

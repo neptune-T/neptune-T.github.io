@@ -1,5 +1,7 @@
 "use client";
 
+import { palette } from '@/lib/palette';
+
 import React, { useRef, useLayoutEffect, useMemo } from 'react';
 import { Canvas, useFrame, useLoader, ThreeEvent } from '@react-three/fiber';
 import { ContactShadows, OrbitControls, Center, Html } from '@react-three/drei';
@@ -84,8 +86,8 @@ function InteractiveBunny({ url, isDarkMode }: { url: string; isDarkMode: boolea
   const materialArgs = useMemo(() => ({
     uniforms: {
       uTime: { value: 0 },
-      uColor: { value: new THREE.Color(isDarkMode ? '#e7dacb' : '#242321') },
-      uAccent: { value: new THREE.Color('#cc785c') },
+      uColor: { value: new THREE.Color(isDarkMode ? palette.dink : palette.ink) },
+      uAccent: { value: new THREE.Color(isDarkMode ? palette.dburnt : palette.burnt) },
       uHover: { value: new THREE.Vector3(9999, 9999, 9999) },
       uInteractionRadius: { value: 0.28 },
       uInteractionStrength: { value: 0.12 },
@@ -196,7 +198,7 @@ export default function HomeHeroScene({ isDarkMode }: { isDarkMode: boolean }) {
       shadows
       gl={{ powerPreference: 'high-performance', antialias: true }}
     >
-      <color attach="background" args={[isDarkMode ? '#161310' : '#f6f4ee']} />
+      <color attach="background" args={[isDarkMode ? palette.dpaper : palette.paper]} />
       <ambientLight intensity={isDarkMode ? 0.72 : 1.2} />
       <directionalLight
         castShadow
@@ -207,7 +209,7 @@ export default function HomeHeroScene({ isDarkMode }: { isDarkMode: boolean }) {
       <directionalLight
         position={[3, 0.5, -2]}
         intensity={isDarkMode ? 1.4 : 0.8}
-        color={isDarkMode ? '#cc785c' : '#dba58f'}
+        color={isDarkMode ? palette.dburnt : '#dfaa86'}
       />
       <OrbitControls
         enableZoom={false}

@@ -2,20 +2,23 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Quiet editorial base — warm paper canvas, ink text, single coral accent */
+/* Quiet editorial base — warm paper canvas, ink text, burnt sienna accent */
 :root {
-  --background: #F6F4EE;
-  --foreground: #23211C;
-  --accent: #9F4F3B;
+  color-scheme: light;
+  --background: theme('colors.paper');
+  --foreground: theme('colors.ink');
+  --accent: theme('colors.burnt');
 }
 
 html.dark {
-  --background: #161310;
-  --foreground: #EAE2D4;
-  --accent: #D89A80;
+  color-scheme: dark;
+  --background: theme('colors.dpaper');
+  --foreground: theme('colors.dink');
+  --accent: theme('colors.dburnt');
 }
 
 html {
+  background: var(--background);
   scroll-behavior: smooth;
 }
 
@@ -26,7 +29,7 @@ html {
   font-optical-sizing: auto;
 }
 
-/* Title links: text stays ink, a coral hairline underline fades in on hover. */
+/* Title links: text stays ink, a burnt sienna hairline underline fades in on hover. */
 .link-title {
   text-decoration-line: underline;
   text-decoration-color: transparent;
@@ -37,7 +40,7 @@ html {
 
 .group:hover .link-title,
 .link-title:hover {
-  text-decoration-color: #CC785C;
+  text-decoration-color: var(--accent);
 }
 
 body {
@@ -52,7 +55,7 @@ body {
 }
 
 ::selection {
-  background: rgba(204, 120, 92, 0.22);
+  background: color-mix(in srgb, var(--accent) 20%, var(--background));
 }
 
 a {
@@ -64,36 +67,36 @@ a {
 /* Note typography has explicit light/dark contrast. */
 .note-prose-light {
   --tw-prose-body: #3a372f;
-  --tw-prose-headings: #23211c;
+  --tw-prose-headings: theme('colors.ink');
   --tw-prose-lead: #4f4b45;
-  --tw-prose-links: #9f4f3b;
-  --tw-prose-bold: #23211c;
+  --tw-prose-links: theme('colors.burnt');
+  --tw-prose-bold: theme('colors.ink');
   --tw-prose-counters: #6c675f;
   --tw-prose-bullets: #8b8176;
   --tw-prose-hr: rgba(35, 33, 28, 0.12);
   --tw-prose-quotes: #3d3934;
-  --tw-prose-quote-borders: #cc785c;
+  --tw-prose-quote-borders: var(--accent);
   --tw-prose-captions: #6c675f;
-  --tw-prose-code: #23211c;
+  --tw-prose-code: theme('colors.ink');
   --tw-prose-pre-code: #f5f0e8;
   --tw-prose-pre-bg: #242321;
   --tw-prose-th-borders: #cfc4b7;
   --tw-prose-td-borders: #ded5ca;
 }
 
-.note-prose-dark {
+html.dark .note-prose-light {
   --tw-prose-invert-body: #c8bdb2;
-  --tw-prose-invert-headings: #eae2d4;
+  --tw-prose-invert-headings: theme('colors.dink');
   --tw-prose-invert-lead: #b8ada2;
-  --tw-prose-invert-links: #d89a80;
-  --tw-prose-invert-bold: #eae2d4;
+  --tw-prose-invert-links: theme('colors.dburnt');
+  --tw-prose-invert-bold: theme('colors.dink');
   --tw-prose-invert-counters: #9f958b;
-  --tw-prose-invert-bullets: #cc785c;
+  --tw-prose-invert-bullets: var(--accent);
   --tw-prose-invert-hr: rgba(243, 232, 220, 0.12);
   --tw-prose-invert-quotes: #d8ccc0;
-  --tw-prose-invert-quote-borders: #cc785c;
+  --tw-prose-invert-quote-borders: var(--accent);
   --tw-prose-invert-captions: #9f958b;
-  --tw-prose-invert-code: #eae2d4;
+  --tw-prose-invert-code: theme('colors.dink');
   --tw-prose-invert-pre-code: #e7dacb;
   --tw-prose-invert-pre-bg: #1b1714;
   --tw-prose-invert-th-borders: #594b41;
@@ -122,9 +125,9 @@ a {
   background: #ebe4d6;
 }
 
-.note-prose-dark :where(code):not(:where(pre code)) {
+html.dark .note-prose-light :where(code):not(:where(pre code)) {
   background: rgba(231, 218, 203, 0.08);
-  color: #d89a80;
+  color: theme('colors.dburnt');
 }
 
 .note-prose :where(.katex) {
@@ -161,9 +164,9 @@ a {
   overflow-x: auto;
 }
 
-/* Keyboard focus: one quiet coral ring, only when navigating by keyboard. */
+/* Keyboard focus: one accent ring, only when navigating by keyboard. */
 :focus-visible {
-  outline: 2px solid #CC785C;
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }

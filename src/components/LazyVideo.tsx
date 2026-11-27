@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 type LazyVideoProps = {
   src: string;
@@ -11,7 +11,6 @@ type LazyVideoProps = {
 // Users who prefer reduced motion get the poster only.
 export default function LazyVideo({ src, poster, className }: LazyVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
-  const [load, setLoad] = useState(false);
 
   useEffect(() => {
     const video = ref.current;
@@ -21,7 +20,7 @@ export default function LazyVideo({ src, poster, className }: LazyVideoProps) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setLoad(true);
+          if (video.getAttribute('src') !== src) video.setAttribute('src', src);
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -31,13 +30,12 @@ export default function LazyVideo({ src, poster, className }: LazyVideoProps) {
     );
     observer.observe(video);
     return () => observer.disconnect();
-  }, []);
+  }, [src]);
 
   return (
     <video
       ref={ref}
       className={className}
-      src={load ? src : undefined}
       poster={poster}
       muted
       loop

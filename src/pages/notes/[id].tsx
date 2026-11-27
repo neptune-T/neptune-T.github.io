@@ -123,7 +123,7 @@ export default function Note({
 
           <div className="relative">
             {noteData.toc.length >= 3 && <NoteTocAside toc={noteData.toc} />}
-            <article className="note-prose prose prose-lg mt-10 max-w-none note-prose-light dark:prose-invert dark:note-prose-dark">
+            <article className="note-prose prose prose-lg mt-10 max-w-none note-prose-light dark:prose-invert">
               <div dangerouslySetInnerHTML={{ __html: noteData.contentHtml }} />
             </article>
           </div>

@@ -16,6 +16,7 @@ type Paper = {
   video?: string;
   summary: string;
   authors: string;
+  author_note?: string;
   venue: string;
   url?: string;
   arxiv_url?: string;
@@ -104,6 +105,7 @@ export default function Papers({ allPapersData }: { allPapersData: Paper[] }) {
                 paper.arxiv_url && { href: paper.arxiv_url, label: 'arXiv', icon: <FileText size={13} /> },
                 paper.github_url && { href: paper.github_url, label: 'Code', icon: <Github size={13} /> },
                 paper.url && { href: paper.url, label: 'Website', icon: <Globe size={13} /> },
+                paper.daily_paper_url && !paper.daily_paper_rank && { href: paper.daily_paper_url, label: 'HF Papers', icon: <FileText size={13} /> },
                 paper.huggingface_url && { href: paper.huggingface_url, label: 'Hugging Face', icon: <LinkIcon size={13} /> },
               ].filter(Boolean) as PaperLink[];
 
@@ -114,7 +116,7 @@ export default function Papers({ allPapersData }: { allPapersData: Paper[] }) {
                   className="grid min-w-0 gap-8 border-b border-line py-12 dark:border-dline md:grid-cols-[5fr_7fr] md:gap-12"
                 >
                   {(paper.video || paper.image) && (
-                    <div className="relative aspect-[16/10] w-full self-start overflow-hidden rounded-xl border border-line bg-white dark:border-dline dark:brightness-[0.88]">
+                    <div className="relative aspect-video w-full self-start overflow-hidden rounded-xl border border-line bg-white dark:border-dline dark:brightness-[0.88]">
                       {paper.video ? (
                         <LazyVideo
                           className="h-full w-full object-cover"
@@ -145,7 +147,7 @@ export default function Papers({ allPapersData }: { allPapersData: Paper[] }) {
                       {paper.title}
                     </h2>
 
-                    {paper.daily_paper_url && (
+                    {paper.daily_paper_url && paper.daily_paper_rank && (
                       <a
                         href={paper.daily_paper_url}
                         target="_blank"
@@ -154,13 +156,14 @@ export default function Papers({ allPapersData }: { allPapersData: Paper[] }) {
                         title="Hugging Face Daily Papers"
                       >
                         <Trophy size={13} className="shrink-0 text-coral" />
-                        #{paper.daily_paper_rank ?? 2} Paper of the Day on Hugging Face
+                        #{paper.daily_paper_rank} Paper of the Day on Hugging Face
                       </a>
                     )}
 
                     <p className="mt-4 text-[15px] leading-relaxed text-muted dark:text-dmuted">
                       {renderAuthors(paper.authors)}
                     </p>
+                    {paper.author_note && <p className="mt-1 text-xs text-faint dark:text-dfaint">{paper.author_note}</p>}
 
                     <p className="mt-4 text-[15px] leading-relaxed text-muted dark:text-dmuted">
                       {paper.summary}
