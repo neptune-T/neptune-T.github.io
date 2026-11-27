@@ -4,8 +4,9 @@ import Image from 'next/image';
 import { useScrollReveal } from '@/lib/useScrollReveal';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import { FileText, Github, Globe, Link as LinkIcon, Trophy } from 'lucide-react';
+import { FileText, Github, Globe, Link as LinkIcon } from 'lucide-react';
 import { withBasePath } from '@/lib/basePath';
+import PaperRecognition from '@/components/PaperRecognition';
 import LazyVideo from '@/components/LazyVideo';
 
 type Paper = {
@@ -24,6 +25,7 @@ type Paper = {
   huggingface_url?: string;
   daily_paper_url?: string;
   daily_paper_rank?: number;
+  monthly_paper_rank?: number;
   accepted?: string;
 };
 
@@ -105,7 +107,7 @@ export default function Papers({ allPapersData }: { allPapersData: Paper[] }) {
                 paper.arxiv_url && { href: paper.arxiv_url, label: 'arXiv', icon: <FileText size={13} /> },
                 paper.github_url && { href: paper.github_url, label: 'Code', icon: <Github size={13} /> },
                 paper.url && { href: paper.url, label: 'Website', icon: <Globe size={13} /> },
-                paper.daily_paper_url && !paper.daily_paper_rank && { href: paper.daily_paper_url, label: 'HF Papers', icon: <FileText size={13} /> },
+                paper.daily_paper_url && !paper.daily_paper_rank && !paper.monthly_paper_rank && { href: paper.daily_paper_url, label: 'HF Papers', icon: <FileText size={13} /> },
                 paper.huggingface_url && { href: paper.huggingface_url, label: 'Hugging Face', icon: <LinkIcon size={13} /> },
               ].filter(Boolean) as PaperLink[];
 
@@ -147,18 +149,7 @@ export default function Papers({ allPapersData }: { allPapersData: Paper[] }) {
                       {paper.title}
                     </h2>
 
-                    {paper.daily_paper_url && paper.daily_paper_rank && (
-                      <a
-                        href={paper.daily_paper_url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="mt-3 inline-flex w-fit items-center gap-1.5 text-[13px] text-muted transition-colors duration-300 hover:text-coral dark:text-dmuted dark:hover:text-coral"
-                        title="Hugging Face Daily Papers"
-                      >
-                        <Trophy size={13} className="shrink-0 text-coral" />
-                        #{paper.daily_paper_rank} Paper of the Day on Hugging Face
-                      </a>
-                    )}
+                    <PaperRecognition paper={paper} />
 
                     <p className="mt-4 text-[15px] leading-relaxed text-muted dark:text-dmuted">
                       {renderAuthors(paper.authors)}

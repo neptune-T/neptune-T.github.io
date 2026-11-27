@@ -13,6 +13,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { withBasePath } from '@/lib/basePath';
 import { CV_PATH, GITHUB_URL, SITE_URL, X_URL } from '@/lib/site';
 import Section from '@/components/Section';
+import PaperRecognition from '@/components/PaperRecognition';
 import LazyVideo from '@/components/LazyVideo';
 import FadeImage from '@/components/FadeImage';
 import MagneticLink from '@/components/MagneticLink';
@@ -32,6 +33,9 @@ type PaperSummary = {
   arxiv_url: string | null;
   daily_paper_url: string | null;
   github_url: string | null;
+  huggingface_url: string | null;
+  daily_paper_rank: number | null;
+  monthly_paper_rank: number | null;
 };
 
 type NoteSummary = { id: string; title: string; date: string; summary: string; coverImage: string; coverPlaceholder: string };
@@ -54,6 +58,9 @@ export async function getStaticProps() {
       arxiv_url: paper.arxiv_url ?? null,
       daily_paper_url: paper.daily_paper_url ?? null,
       github_url: paper.github_url ?? null,
+      huggingface_url: paper.huggingface_url ?? null,
+      daily_paper_rank: paper.daily_paper_rank ?? null,
+      monthly_paper_rank: paper.monthly_paper_rank ?? null,
     };
   });
 
@@ -286,6 +293,7 @@ export default function HomePage({
                         paper.title
                       )}
                     </h3>
+                    <PaperRecognition paper={paper} />
                     <p className="mt-2 font-serif text-base italic leading-relaxed text-muted dark:text-dmuted">
                       {paper.authors.split(MY_NAME).map((part, idx, parts) => (
                         <span key={idx}>
@@ -298,7 +306,12 @@ export default function HomePage({
                     </p>
                     {paper.author_note && <p className="mt-1 text-xs text-faint dark:text-dfaint">{paper.author_note}</p>}
                     <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-                      {[{ href: paper.url, label: 'Project' }, { href: paper.arxiv_url || paper.daily_paper_url, label: 'Paper' }, { href: paper.github_url, label: 'Code' }].filter((link) => link.href).map(({ href, label }) => (
+                      {[
+                        { href: paper.url, label: 'Project' },
+                        { href: paper.arxiv_url || paper.daily_paper_url, label: paper.arxiv_url ? 'arXiv' : 'Paper' },
+                        { href: paper.github_url, label: 'Code' },
+                        { href: paper.huggingface_url, label: 'Hugging Face' },
+                      ].filter((link) => link.href).map(({ href, label }) => (
                         <a key={label} href={href!} target="_blank" rel="noreferrer" aria-label={`${label}: ${paper.title}`} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-ink dark:text-dmuted dark:hover:text-dink">
                           <span className="link-title">{label}</span><ArrowUpRight size={14} aria-hidden="true" />
                         </a>
