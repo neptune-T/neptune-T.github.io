@@ -307,10 +307,10 @@ export default function HomePage({
                     {paper.author_note && <p className="mt-1 text-xs text-faint dark:text-dfaint">{paper.author_note}</p>}
                     <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
                       {[
-                        { href: paper.url, label: 'Project' },
                         { href: paper.arxiv_url || paper.daily_paper_url, label: paper.arxiv_url ? 'arXiv' : 'Paper' },
                         { href: paper.github_url, label: 'Code' },
                         { href: paper.huggingface_url, label: 'Hugging Face' },
+                        { href: paper.url, label: 'Project' },
                       ].filter((link) => link.href).map(({ href, label }) => (
                         <a key={label} href={href!} target="_blank" rel="noreferrer" aria-label={`${label}: ${paper.title}`} className="inline-flex min-h-11 items-center gap-1 text-sm text-muted hover:text-ink dark:text-dmuted dark:hover:text-dink">
                           <span className="link-title">{label}</span><ArrowUpRight size={14} aria-hidden="true" />

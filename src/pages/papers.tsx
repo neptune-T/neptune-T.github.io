@@ -106,9 +106,9 @@ export default function Papers({ allPapersData }: { allPapersData: Paper[] }) {
               const links: PaperLink[] = [
                 paper.arxiv_url && { href: paper.arxiv_url, label: 'arXiv', icon: <FileText size={13} /> },
                 paper.github_url && { href: paper.github_url, label: 'Code', icon: <Github size={13} /> },
-                paper.url && { href: paper.url, label: 'Website', icon: <Globe size={13} /> },
                 paper.daily_paper_url && !paper.daily_paper_rank && !paper.monthly_paper_rank && { href: paper.daily_paper_url, label: 'HF Papers', icon: <FileText size={13} /> },
                 paper.huggingface_url && { href: paper.huggingface_url, label: 'Hugging Face', icon: <LinkIcon size={13} /> },
+                paper.url && { href: paper.url, label: 'Website', icon: <Globe size={13} /> },
               ].filter(Boolean) as PaperLink[];
 
               return (
